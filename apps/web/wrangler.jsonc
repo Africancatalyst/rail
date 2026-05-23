@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rail-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Secrets via: wrangler secret put <NAME>
+  //   AUTH_SECRET           — next-auth signing secret
+  // Vars: set per environment below
+  "vars": {
+    // "NEXT_PUBLIC_API_URL": "https://api.example.com"
+  },
+  "env": {
+    "preview": {
+      "vars": {
+        // "NEXT_PUBLIC_API_URL": "https://api-staging.example.com"
+      }
+    },
+    "production": {
+      "vars": {
+        // "NEXT_PUBLIC_API_URL": "https://api.example.com"
+      }
+    }
+  }
+}
